@@ -14,53 +14,75 @@ Copy the block below for each entry.
 
 ---
 
-### Entry [N]: [short title]
+### Entry 1: Interview and design the data model
 
-- **Date:** [YYYY-MM-DD]
-- **Tool:** [tool and model, if shown]
-- **Task (why I used AI here):** [what you delegated, and why you chose AI for it]
+- **Date:** 2026-12-01 
+- **Tool:** Claude (browser)
+- **Task (why I used AI here):** To help me think through the information my Customer Enquiry Tracker needed to store and make decisions about customers, enquiries, fields, relationships and deletion rules before creating the database.
+
 - **Prompt (verbatim):**
 
-  ```text
-  [paste the exact prompt]
-  ```
+```text
+You are helping me design the data model for my app. I am not a professional developer.
+Read AGENTS.md first.
 
-- **What it produced:** [files changed or created, in one or two lines]
-- **Decision:** Accepted / Modified / Rejected
-- **Why:** [what made you accept, change or throw it away]
-- **What I checked:** [how you verified it: read it field by field, ran tools/check_db.py, ran the tests, restarted the app ...]
-- **Decisions the AI made that I did not specify:** [paste the answer to prompt 05, or "none"]
-- **Commit:** [the commit message or hash where this landed]
+My app: A Customer Enquiry Tracker for sole traders and small service businesses, such as painters and handymen. It helps them record customer enquiries, organise contact details and track potential jobs so that enquiries are not forgotten.
+
+My paper sketch has these things in it: Enquiry, customer name, phone number, email address, service type, description and status.
+
+Interview me about my data. Rules:
+- Ask ONE question at a time and wait for my answer.
+- Use plain English, no jargon. If you must use a database word, explain it in brackets.
+- Ask about: what each thing is, which details are required, what must never be duplicated, which values are only allowed from a fixed list or within limits, how the things connect, and what should happen to connected records when something is deleted.
+- Do NOT write any code, SQL or schema.
+- Do NOT decide anything for me. If I am unsure, give me the options and what each means.
+- Stop after about 10 questions.
+
+When the interview is finished, draft docs/data-model.md using the template already in that file. Fill in the tables, the relationships, the delete rule section (with MY reason in my words) and a Mermaid erDiagram. Mark anything you guessed with "(GUESS: please check)".
+Then list any decision you made that I did not specify.
+```
+
+- **What it produced:** A completed `docs/data-model.md` describing the Customer and Enquiry records, their fields, validation rules, relationship, deletion rule and data-model diagram.
+- **Decision:** Accepted after review and corrections.
+- **Why:** I answered Claude's questions and brought the responses back for discussion before confirming the decisions. I wanted to understand and approve the data model rather than let AI decide for me.
+- **What I checked:** Reviewed the questions and decisions, checked the completed data-model document, corrected assumptions and confirmed the deletion rule as RESTRICT.
+- **Decisions the AI made that I did not specify:** Claude identified additional design details and assumptions, which were reviewed and documented separately in Entry 3 and my 32-decision review.
+- **Commit:** Add data model (written before generating the schema)
+
+
+- 
 
 ---
+### Entry 2: Generate the initial database schema
 
-## Worked example (from the club equipment loans demo in Session 5)
+- **Date:** Please enter the date you used Prompt 02.
+- **Tool:** Claude (browser)
+- **Task (why I used AI here):** To translate my approved Customer Enquiry Tracker data model into a SQLite database schema without changing my agreed design.
 
-
-
-### Entry 2: Generate the initial schema
-
-- **Date:** 2026-11-11
-- **Tool:** Claude Code
-- **Task (why I used AI here):** turning my finished `docs/data-model.md` into SQL. I had already decided the tables and the delete rule myself; typing CREATE TABLE statements is the kind of mechanical job AI is good at.
 - **Prompt (verbatim):**
 
-  ```text
-  Read docs/data-model.md and AGENTS.md. Create ONE file, schema/001_initial.sql, that builds
-  exactly the tables, fields and rules in docs/data-model.md, using SQLite syntax. Do not
-  change any other file. Do not add tables or fields I did not list. After the file, explain
-  each constraint in one line of plain English, then list any decision you made that I did
-  not specify.
-  ```
+```text
+Read docs/data-model.md and AGENTS.md.
 
-- **What it produced:** `schema/001_initial.sql` with three tables (member, equipment, loan).
-- **Decision:** Modified
-- **Why:** it wrote `ON DELETE CASCADE` on both foreign keys even though my data model says RESTRICT. Cascade would wipe a member's loan history if they left the club, and the committee needs that history for insurance. I changed both to `ON DELETE RESTRICT`. It also added `AUTOINCREMENT`, which SQLite does not need here; I left that in and noted it.
-- **What I checked:** read the SQL field by field against my data model (checklist in the lab guide), ran `python tools/migrate.py app.db`, then tried three bad inserts with `tools/sql.py`. The orphan loan got in until I used `--fk`, which led to the PRAGMA rule in AGENTS.md.
-- **Decisions the AI made that I did not specify:** CASCADE on both foreign keys (changed), AUTOINCREMENT on ids (kept), `DEFAULT (date('now'))` on borrowed_on (kept).
-- **Commit:** `Add initial schema from data model (delete rule: RESTRICT)`
+Create ONE file, schema/001_initial.sql, that builds exactly the tables, fields and rules in
+docs/data-model.md, using SQLite syntax.
+- Do not change any other file.
+- Do not add tables or fields I did not list.
+- Use the delete rule I wrote in docs/data-model.md. If it is missing, STOP and ask me.
+- Store dates as TEXT in YYYY-MM-DD form.
+- Put a short comment on each line that has a rule (NOT NULL, UNIQUE, CHECK, REFERENCES).
 
-> The tool responses in this worked example are illustrative of what agents commonly do. Your log must describe what YOUR tool actually did.
+After the file, explain each constraint in one line of plain English.
+Then list any decision you made that I did not specify.
+```
+
+- **What it produced:** Created `schema/001_initial.sql` containing the SQLite schema for the `customer` and `enquiry` tables, including the agreed fields, constraints and foreign-key deletion rule.
+- **Decision:** Modified after reviewing Claude's output.
+- **Why:** I checked the generated SQL against my approved data model. I retained the agreed `ON DELETE RESTRICT` rule and did not add unnecessary `AUTOINCREMENT` to the primary keys.
+- **What I checked:** Reviewed the SQL field by field against `docs/data-model.md`, applied the migration to `session5_test.db`, ran database health checks and tested invalid data and foreign-key protection.
+- **Decisions the AI made that I did not specify:** The initial schema included implementation choices such as `AUTOINCREMENT`. I reviewed these and kept the design consistent with my data model.
+- **Commit:** Complete Session 5 data model and database integration.
+
 
 
 ### Entry 3: Review of Claude's independent decisions

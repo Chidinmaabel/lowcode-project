@@ -103,9 +103,9 @@ Nothing at present.
 During testing, I discovered that SQLite accepted an enquiry linked to a customer that did not exist because foreign-key enforcement was switched off. When I enabled foreign-key enforcement using `--fk`, SQLite rejected the invalid enquiry. I also confirmed that ON DELETE RESTRICT prevents deleting a customer who still has linked enquiries.
 
 The database connection must enable foreign-key enforcement every time using PRAGMA foreign_keys = ON.
-Fill this in as you go.
+
 
 | Date | What I changed | Why (what testing showed me) |
 |---|---|---|
-| | 12 December 2026 | Enabled foreign-key enforcement on database connections using `PRAGMA foreign_keys = ON` | Test C showed that SQLite accepted an enquiry linked to a non-existent customer when foreign keys were off, but rejected it when enforcement was enabled. |
-| 12 December 2026 | Tested `ON DELETE RESTRICT` | SQLite rejected deletion of a customer who still had a linked enquiry. | 
+| 12 December 2026 | Enabled foreign-key enforcement on database connections using `PRAGMA foreign_keys = ON` | Test C showed that SQLite accepted an enquiry linked to a non-existent customer when foreign keys were off, but rejected it when enforcement was enabled. |
+| 12 December 2026 | Tested `ON DELETE RESTRICT` | SQLite rejected deletion of a customer who still had a linked enquiry. |
