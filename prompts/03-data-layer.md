@@ -17,8 +17,7 @@ Make my app store its data in the SQLite database instead:
 1. Create db.py with a get_connection() function that opens the database file (path from the
    environment variable DATABASE_PATH, default app.db), sets row_factory to sqlite3.Row,
    and runs PRAGMA foreign_keys = ON. Every database access in the app must use this function.
-2. In db.py, write simple functions to create, read, list, update and delete [MY MAIN
-   ENTITIES]. Use ? placeholders for every value, e.g.
+2. In db.py, write simple functions to create, read, list, update and delete customers and enquiries. Use ? placeholders for every value, e.g.
    conn.execute("SELECT * FROM loan WHERE id = ?", (loan_id,))
    Never build SQL with f-strings, .format(), % or +.
 3. When something is not found, the function returns None and the route returns a 404 page.

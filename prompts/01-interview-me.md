@@ -14,8 +14,8 @@ Copy everything in the box. Replace the [PLACEHOLDERS] first.
 You are helping me design the data model for my app. I am not a professional developer.
 Read AGENTS.md first.
 
-My app: [ONE OR TWO SENTENCES: WHAT IT DOES AND WHO USES IT]
-My paper sketch has these things in it: [LIST THE BOXES ON YOUR SKETCH, e.g. member, equipment, loan]
+My app:  A Customer Enquiry Tracker for sole traders and small service businesses, such as painters and handymen. It helps them record customer enquiries, organise contact details and track potential jobs so that enquiries are not forgotten.
+My paper sketch has these things in it: Enquiry, customer name, phone number, email address, service type, description and status.
 
 Interview me about my data. Rules:
 - Ask ONE question at a time and wait for my answer.
